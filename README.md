@@ -24,7 +24,7 @@ The [service adapter](src/services/triageService.js) writes model results and tr
 ## Run locally
 
 1. Install Node.js and run `npm install`.
-2. Copy `.env.example` to `.env.local`. Configure an isolated Firebase test project with Authentication, Firestore and Realtime Database. Use synthetic records only.
+2. Create an ignored `.env.local` file. Set `VITE_FIREBASE_CONFIG` to the one-line JSON web configuration for an isolated Firebase test project with Authentication, Firestore and Realtime Database. Use synthetic records only. Vite bundles client settings into browser code. Never put server credentials there.
 3. Run `npm run dev` and open the local address printed by Vite.
 
 The triage API and Firebase backend are separate dependencies. The chat request targets a local backend route that is not included. Keep provider secrets on the server. The dashboard is a student prototype and has not been validated for clinical or emergency use.
